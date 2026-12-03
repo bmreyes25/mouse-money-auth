@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Returning to MouseTrade…</title>
+</head>
+<body>
+  <p id="status">Returning to MouseTrade…</p>
+  <script>
+    // Schwab redirects here with ?code=…&state=… (or ?error=…).
+    // Forward the whole query to the app; nothing is stored or sent elsewhere.
+    var query = window.location.search;
+    if (query && query.length > 1) {
+      window.location.replace("mousemoneybot://auth" + query);
+    } else {
+      document.getElementById("status").textContent = "No Schwab authorization response was found.";
+    }
+  </script>
+</body>
+</html>
